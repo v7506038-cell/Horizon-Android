@@ -15,7 +15,7 @@ jobs:
           targets: wasm32-unknown-unknown
 
       - name: Build Horizon Mod
-        run: cargo run --manifest-path tools/Cargo.toml -p horizon-mod -- build --manifest-path mods/official/killaura/horizon-mod.toml
+        run: cargo run -p horizon-mod -- build --manifest-path mods/official/killaura/horizon-mod.toml
 
       - name: Upload .hmod Artifact
         uses: actions/upload-artifact@v4
