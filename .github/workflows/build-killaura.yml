@@ -1,0 +1,25 @@
+name: Build KillAura Mod
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust & Wasm Target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Build Horizon Mod
+        run: cargo run --manifest-path tools/Cargo.toml -p horizon-mod -- build --manifest-path mods/official/killaura/horizon-mod.toml
+
+      - name: Upload .hmod Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KillAura-hmod
+          path: "**/*.hmod"
+          
