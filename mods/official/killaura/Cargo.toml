@@ -1,9 +1,0 @@
-id = "killaura"
-name = "KillAura"
-version = "1.0.0"
-description = "Auto-attack module with keybind and settings menu"
-authors = ["v7506038-cell"]
-api = "0.1"
-side = "client"
-capabilities = ["game-read", "hud", "ui", "input", "chat"]
-experimental = ["input"]
